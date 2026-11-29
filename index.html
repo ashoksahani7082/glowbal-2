@@ -39,4 +39,9 @@ b.addEventListener('click',async e=>{e.preventDefault();const old=b.innerHTML;b.
 try{const p=new URLSearchParams(location.search);let rh=null;try{if(document.referrer)rh=new URL(document.referrer).hostname}catch{}
 const r=await fetch('/api/create-invite',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({source:p.get('utm_source'),campaign:p.get('utm_campaign'),medium:p.get('utm_medium'),content:p.get('utm_content'),term:p.get('utm_term'),landing_referrer:rh,landing_url:location.href,fbp:document.cookie.match(/(?:^|; )_fbp=([^;]+)/)?.[1]||null,fbc:document.cookie.match(/(?:^|; )_fbc=([^;]+)/)?.[1]||null,user_agent:navigator.userAgent})});
 const d=await r.json();if(!r.ok||!d.ok||!d.invite_link)throw new Error(d.error||'Invite creation failed');location.href=d.invite_link}catch(err){console.error(err);location.href=fallback;b.innerHTML=old;b.style.pointerEvents=''}});
-</script></body></html>
+</script>
+<style>
+.pb-attribution{padding:14px 12px;text-align:center;font:500 12px/1.5 Arial,sans-serif;color:#777;background:transparent}.pb-attribution a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+</style>
+<div class="pb-attribution">Ads managed by <a href="https://primeboostmedia.site" target="_blank" rel="noopener noreferrer">PrimeBoostMedia Agency</a></div>
+</body></html>
